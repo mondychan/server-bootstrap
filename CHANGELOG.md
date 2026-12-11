@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.20] - 2026-12-11
+
+### Fixed
+- Refresh only the Tailscale APT repository during installation so unrelated broken repositories do not block it.
+
 ## [0.2.19] - 2026-12-11
 
 ### Added
