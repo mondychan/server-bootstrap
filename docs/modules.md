@@ -113,7 +113,7 @@ Purpose:
 - Set server timezone and configure NTP with `systemd-timesyncd`.
 
 Key env vars:
-- `TS_TIMEZONE` (`CET` default)
+- `TS_TIMEZONE` (IANA time zone, defaults to `Europe/Prague`)
 - `TS_NTP_SERVERS` (optional, space/comma separated)
 - `TS_FALLBACK_NTP` (optional, space/comma separated)
 - `TS_STRICT_SYNC` (`0` default, `1` waits for synchronized state)
@@ -121,8 +121,16 @@ Key env vars:
 
 Behavior:
 - Applies timezone via `timedatectl set-timezone`.
+- For existing configurations with `TS_TIMEZONE=CET`, uses `Europe/Prague` if the system lists it and omits `CET`.
 - Enables NTP (`timedatectl set-ntp true`) and restarts `systemd-timesyncd`.
 - Writes drop-in config `/etc/systemd/timesyncd.conf.d/50-bootstrap.conf`.
+
+### `tailscale`
+
+- Installs Tailscale from its signed APT repository on Debian and Ubuntu and enables `tailscaled`.
+- With no auth key, starts enrollment and prints the browser login link. With `TAILSCALE_AUTH_KEY_FILE`, reads the auth key from the specified absolute path on the server. Keep the file readable only by root and use a short-lived, one-time key where possible.
+- An existing connection or device awaiting approval is reused on rerun. Bootstrap reports pending login or device approval separately from a connected device. Re-run `./main.sh --verify --modules tailscale` as root to check the status after approval.
+- An external provisioning service can create auth keys through the Tailscale API and deliver them to the server. Workload identity federation is also available when the provisioning environment has a supported identity provider. [Tailscale API](https://tailscale.com/docs/reference/tailscale-api) · [Workload identity federation](https://tailscale.com/docs/features/workload-identity-federation)
 
 ## Writing new modules
 

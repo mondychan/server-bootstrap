@@ -13,6 +13,7 @@ setup() {
   [[ "$output" == *"wireguard"* ]]
   [[ "$output" == *"unattended-upgrades"* ]]
   [[ "$output" == *"time-sync"* ]]
+  [[ "$output" == *"tailscale"* ]]
 }
 
 @test "list modules json works" {
@@ -27,12 +28,14 @@ setup() {
 @test "list profiles works" {
   run bash ./main.sh --list-profiles
   [ "$status" -eq 0 ]
-  [[ "$output" == *"dev"* ]]
-  [[ "$output" == *"prod"* ]]
+  [[ "$output" == *"cocoit"* ]]
+  [[ "$output" == *"forte"* ]]
+  [[ "$output" != *"dev"* ]]
+  [[ "$output" != *"prod"* ]]
 }
 
 @test "plan mode works without root" {
-  run bash ./main.sh --plan --no-interactive --modules docker --profile dev
+  run bash ./main.sh --plan --no-interactive --modules docker --profile cocoit
   [ "$status" -eq 0 ]
   [[ "$output" == *"docker: plan"* ]]
 }

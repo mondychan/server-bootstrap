@@ -74,7 +74,7 @@ bash gui/start.sh
 ```json
 {
   "action": "plan",
-  "profile": "dev",
+  "profile": "cocoit",
   "modules": ["docker", "wireguard"]
 }
 ```

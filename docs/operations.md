@@ -74,5 +74,5 @@ BOOTSTRAP_DRY_RUN=1 ./main.sh --apply --modules docker
 Verbose execution:
 
 ```bash
-sudo BOOTSTRAP_VERBOSE=1 ./main.sh --apply --profile prod --modules docker
+sudo BOOTSTRAP_VERBOSE=1 ./main.sh --apply --profile cocoit --modules docker
 ```

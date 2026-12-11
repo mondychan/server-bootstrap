@@ -44,7 +44,7 @@ wait_for_ntp_sync() {
 }
 
 module_plan() {
-  local timezone="${TS_TIMEZONE:-CET}"
+  local timezone="${TS_TIMEZONE:-Europe/Prague}"
   local ntp_servers_raw="${TS_NTP_SERVERS:-}"
   local fallback_servers_raw="${TS_FALLBACK_NTP:-}"
   local strict_sync="${TS_STRICT_SYNC:-0}"
@@ -60,7 +60,7 @@ module_plan() {
 }
 
 module_apply() {
-  local timezone="${TS_TIMEZONE:-CET}"
+  local timezone="${TS_TIMEZONE:-Europe/Prague}"
   local ntp_servers_raw="${TS_NTP_SERVERS:-}"
   local fallback_servers_raw="${TS_FALLBACK_NTP:-}"
   local strict_sync="${TS_STRICT_SYNC:-0}"
@@ -89,9 +89,20 @@ module_apply() {
 
   require_cmd timedatectl systemctl
 
-  if ! timedatectl list-timezones | grep -Fxq "$timezone"; then
-    echo "ERROR: invalid TS_TIMEZONE='${timezone}' (not found in timedatectl list-timezones)" >&2
+  local available_timezones
+  if ! available_timezones="$(timedatectl list-timezones)"; then
+    echo "ERROR: could not read supported timezones from timedatectl" >&2
     exit 1
+  fi
+
+  if ! grep -Fxq -- "$timezone" <<<"$available_timezones"; then
+    if [[ "$timezone" == "CET" ]] && grep -Fxq -- 'Europe/Prague' <<<"$available_timezones"; then
+      echo "Timezone CET is unavailable, using Europe/Prague"
+      timezone="Europe/Prague"
+    else
+      echo "ERROR: invalid TS_TIMEZONE='${timezone}' (not found in timedatectl list-timezones)" >&2
+      exit 1
+    fi
   fi
 
   echo "Setting timezone to ${timezone}"

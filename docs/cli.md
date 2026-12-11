@@ -14,7 +14,7 @@ Default action is `apply`.
 
 ```bash
 sudo ./main.sh --plan --modules docker,wireguard
-sudo ./main.sh --apply --profile prod --modules ssh-keys,webmin
+sudo ./main.sh --apply --profile cocoit --modules ssh-keys,webmin
 sudo ./main.sh --verify --modules docker
 ```
 
@@ -31,7 +31,7 @@ You can select modules in three ways:
 Profiles are env files in `profiles/*.env`.
 
 ```bash
-sudo ./main.sh --profile dev --modules docker
+sudo ./main.sh --profile cocoit --modules docker
 ./main.sh --list-profiles
 ./main.sh --list-profiles-json
 ```

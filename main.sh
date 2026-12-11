@@ -104,7 +104,7 @@ usage() {
 Usage:
   sudo ./main.sh [module ...]
   sudo ./main.sh --modules docker,wireguard
-  sudo ./main.sh --profile prod --modules ssh-keys,webmin
+  sudo ./main.sh --profile cocoit --modules ssh-keys,webmin
   sudo ./main.sh --plan [module ...]
   sudo ./main.sh --verify [module ...]
   sudo ./main.sh --list
@@ -216,7 +216,7 @@ log_line() {
 }
 
 log() { log_line "INFO" "$*"; }
-# shellcheck disable=SC2317
+# shellcheck disable=SC2317,SC2329
 warn() { log_line "WARN" "$*"; }
 err() { log_line "ERROR" "$*"; }
 vlog() {
@@ -244,7 +244,7 @@ emit_event() {
     "$(json_escape "$details")" >>"${EVENT_LOG_FILE}" || true
 }
 
-# shellcheck disable=SC2317
+# shellcheck disable=SC2317,SC2329
 cleanup_lock() {
   if [[ "$LOCK_HELD" -eq 1 ]]; then
     flock -u 9 || true
@@ -255,7 +255,7 @@ cleanup_lock() {
   fi
 }
 
-# shellcheck disable=SC2317
+# shellcheck disable=SC2317,SC2329
 cleanup() {
   cleanup_lock
 }
@@ -549,7 +549,7 @@ load_module() {
 
   if ! declare -F module_apply >/dev/null 2>&1; then
     if declare -F module_run >/dev/null 2>&1; then
-      # shellcheck disable=SC2317
+      # shellcheck disable=SC2317,SC2329
       module_apply() { module_run; }
     else
       echo "ERROR: module must define module_apply() or module_run(): $path" >&2
@@ -558,14 +558,14 @@ load_module() {
   fi
 
   if ! declare -F module_plan >/dev/null 2>&1; then
-    # shellcheck disable=SC2317
+    # shellcheck disable=SC2317,SC2329
     module_plan() {
       echo "Plan: ${module_desc}"
     }
   fi
 
   if ! declare -F module_verify >/dev/null 2>&1; then
-    # shellcheck disable=SC2317
+    # shellcheck disable=SC2317,SC2329
     module_verify() { return 0; }
   fi
 }

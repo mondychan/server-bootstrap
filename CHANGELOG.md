@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- Added a `tailscale` module for browser-based enrollment or unattended enrollment using an auth key file supplied outside the repository.
+
+### Changed
+- Renamed the `prod` profile to `cocoit` and removed the `dev` profile.
+
+### Fixed
+- Defaulted time sync to `Europe/Prague` and added a fallback for existing `CET` configurations on systems that omit `CET`.
+
 ## [0.2.18] - 2026-02-20
 
 ### Fixed

@@ -52,7 +52,7 @@ curl -fsSL https://raw.githubusercontent.com/mondychan/server-bootstrap/main/mai
 
 ```bash
 curl -fsSL https://bootstrap.cocoit.cz | sudo BOOTSTRAP_INTERACTIVE=0 bash -s -- \
-  --apply --profile prod \
+  --apply --profile cocoit \
   --modules ssh-keys,docker,wireguard,unattended-upgrades,time-sync
 ```
 
@@ -79,8 +79,8 @@ Actions:
 Examples:
 
 ```bash
-sudo ./main.sh --plan --profile prod --modules ssh-keys,wireguard
-sudo ./main.sh --apply --profile prod --modules ssh-keys,webmin,docker
+sudo ./main.sh --plan --profile cocoit --modules ssh-keys,wireguard
+sudo ./main.sh --apply --profile cocoit --modules ssh-keys,webmin,docker
 sudo ./main.sh --verify --modules docker,time-sync
 ```
 
@@ -97,12 +97,12 @@ List metadata:
 
 Profiles are plain env files in `profiles/*.env`.
 
-Included examples:
+Included profiles:
 
-- `profiles/dev.env`
-- `profiles/prod.env`
+- `profiles/cocoit.env`
+- `profiles/forte.env`
 
-Add your own profile (for example `profiles/forte.env`) and run:
+Select a profile when running bootstrap:
 
 ```bash
 sudo ./main.sh --apply --profile forte --modules ssh-keys,wireguard,docker
@@ -112,8 +112,23 @@ You can also override any profile value at runtime:
 
 ```bash
 sudo WG_ENDPOINT_HOST=vpn.example.net WG_ENDPOINT_PORT=3232 \
-  ./main.sh --apply --profile prod --modules wireguard
+  ./main.sh --apply --profile cocoit --modules wireguard
 ```
+
+## Join a Tailscale tailnet
+
+```bash
+sudo ./main.sh --apply --modules tailscale
+```
+
+Open the login link printed by bootstrap and sign in to the target tailnet. For unattended registration, have your provisioning system place a Tailscale auth key in a root-only file and pass its path to bootstrap.
+
+```bash
+sudo TAILSCALE_AUTH_KEY_FILE=/run/secrets/tailscale-auth-key \
+  ./main.sh --apply --no-interactive --modules tailscale
+```
+
+To approve devices yourself after unattended registration, enable Device approval on the tailnet and use a key generated with **Pre-approved** unchecked. The server then waits for your approval on the Machines page. [Tailscale device approval](https://tailscale.com/kb/1099/device-approval) · [Machines](https://console.tailscale.com/admin/machines)
 
 ## TUI (Phase A)
 
@@ -156,6 +171,7 @@ bash gui/start.sh
 | `wireguard` | WireGuard client setup to configurable endpoint. | `WG_ADDRESS`, `WG_INTERFACE`, `WG_CONFIRM`, `WG_TEST`, `WG_BACKEND`, `WG_ENDPOINT_HOST`, `WG_ENDPOINT_PORT`, `WG_PEER_PUBLIC_KEY`, `WG_ALLOWED_IPS`, `WG_PERSISTENT_KEEPALIVE`, `WG_DNS` |
 | `unattended-upgrades` | Enable automatic security updates via APT unattended-upgrades. | `UAU_AUTO_REBOOT`, `UAU_AUTO_REBOOT_TIME`, `UAU_REMOVE_UNUSED`, `UAU_UPDATE_PACKAGE_LISTS`, `UAU_UNATTENDED_UPGRADE` |
 | `time-sync` | Configure timezone and NTP sync via systemd-timesyncd. | `TS_TIMEZONE`, `TS_NTP_SERVERS`, `TS_FALLBACK_NTP`, `TS_STRICT_SYNC`, `TS_SYNC_TIMEOUT_SEC` |
+| `tailscale` | Install Tailscale and register the server with a tailnet. | `TAILSCALE_AUTH_KEY_FILE` |
 
 ## Global Environment Variables
 
