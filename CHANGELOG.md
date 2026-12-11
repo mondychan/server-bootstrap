@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.2.19] - 2026-12-11
 
 ### Added
 - Added a `tailscale` module for browser-based enrollment or unattended enrollment using an auth key file supplied outside the repository.
