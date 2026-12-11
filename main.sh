@@ -777,7 +777,7 @@ draw_profile_portable() {
 Server Bootstrap Wizard | Version ${BOOTSTRAP_VERSION} | Action ${ACTION}
 Profile selection (portable mode)
 
-Choose profile (none/dev/prod/custom from profiles/*.env):
+Choose a profile from profiles/*.env, or select none:
 
 EOF
 
