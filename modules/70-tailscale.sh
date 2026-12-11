@@ -11,6 +11,7 @@ module_deps=()
 install_tailscale() (
   local ID="" VERSION_CODENAME="" UBUNTU_CODENAME=""
   local codename repo_url tmp_file
+  local source_list="/etc/apt/sources.list.d/tailscale.list"
   # shellcheck disable=SC1091
   source /etc/os-release || return 1
   codename="${UBUNTU_CODENAME:-$VERSION_CODENAME}"
@@ -27,8 +28,12 @@ install_tailscale() (
   install -d -m 0755 /usr/share/keyrings || return 1
   install -m 0644 "$tmp_file" /usr/share/keyrings/tailscale-archive-keyring.gpg || return 1
   printf 'deb [signed-by=/usr/share/keyrings/tailscale-archive-keyring.gpg] %s %s main\n' "$repo_url" "$codename" >"$tmp_file" || return 1
-  install -m 0644 "$tmp_file" /etc/apt/sources.list.d/tailscale.list || return 1
-  apt-get -qq update || return 1
+  install -m 0644 "$tmp_file" "$source_list" || return 1
+  # Keep cached indexes for other repositories available for dependencies.
+  apt-get -qq --no-list-cleanup \
+    -o "Dir::Etc::sourcelist=$source_list" \
+    -o Dir::Etc::sourceparts=- \
+    -o APT::Update::Error-Mode=any update || return 1
   DEBIAN_FRONTEND=noninteractive apt-get -y -qq install tailscale
 )
 

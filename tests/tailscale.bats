@@ -72,3 +72,37 @@ apply_tailscale() {
   [[ "$output" == *"registration failed"* ]]
   [[ "$output" != *"invalid-test-key"* ]]
 }
+
+install_tailscale_on_jammy() {
+  builtin source ./lib/common.sh
+  builtin source ./modules/70-tailscale.sh
+
+  source() { ID=ubuntu VERSION_CODENAME=jammy; }
+  curl() { :; }
+  install() { :; }
+  apt-get() {
+    case "${*: -1}" in
+      update)
+        if [[ " $* " != *" Dir::Etc::sourcelist=/etc/apt/sources.list.d/tailscale.list "* ||
+              " $* " != *" Dir::Etc::sourceparts=- "* ||
+              " $* " != *" --no-list-cleanup "* ]]; then
+          echo "E: The Firezone repository has no Release file."
+          return 100
+        fi
+        ;;
+      tailscale)
+        [[ "$*" == "-y -qq install tailscale" ]] || return 2
+        echo "Tailscale package installed"
+        ;;
+      *) return 2 ;;
+    esac
+  }
+
+  install_tailscale
+}
+
+@test "tailscale refreshes only its repository and preserves other package indexes" {
+  run install_tailscale_on_jammy
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"Tailscale package installed"* ]]
+}
