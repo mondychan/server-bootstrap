@@ -260,5 +260,5 @@ git ls-remote origin refs/heads/main refs/tags/v<x.y.z> refs/tags/v<x.y.z>^{}
 ## Notes
 
 - `apply` and `verify` require root (`sudo`) unless `BOOTSTRAP_DRY_RUN=1`.
-- Modules are built for Ubuntu + systemd.
+- Modules target Ubuntu with systemd. The Docker module also supports Debian with systemd.
 - Remote bootstrap prefers pinned tag tarball and falls back to `main` if needed.

@@ -62,7 +62,7 @@ Security behavior:
 ### `docker`
 
 Purpose:
-- Install Docker Engine and Compose plugin from official repo.
+- Install Docker Engine and the Compose plugin from Docker's official APT repository for Debian or Ubuntu.
 
 Key env vars:
 - `DOCKER_HELLO` (`1` by default, run hello-world)
