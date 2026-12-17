@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.21] - 2026-12-17
+
+### Added
+- The Docker module now selects the official Docker APT repository and signing key for Debian or Ubuntu.
+
 ## [0.2.20] - 2026-12-11
 
 ### Fixed
