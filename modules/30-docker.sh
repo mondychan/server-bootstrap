@@ -31,12 +31,12 @@ module_apply() {
   fi
 
   case "$ID" in
-    debian) codename="$VERSION_CODENAME" ;;
-    ubuntu) codename="${UBUNTU_CODENAME:-$VERSION_CODENAME}" ;;
-    *)
-      echo "ERROR: docker module requires Debian or Ubuntu (ID=$ID)" >&2
-      exit 1
-      ;;
+  debian) codename="$VERSION_CODENAME" ;;
+  ubuntu) codename="${UBUNTU_CODENAME:-$VERSION_CODENAME}" ;;
+  *)
+    echo "ERROR: docker module requires Debian or Ubuntu (ID=$ID)" >&2
+    exit 1
+    ;;
   esac
   if [[ ! "$codename" =~ ^[a-z][a-z0-9-]*$ ]]; then
     echo "ERROR: missing or invalid release codename for $ID" >&2
